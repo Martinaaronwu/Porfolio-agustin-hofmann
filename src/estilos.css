@@ -1,0 +1,70 @@
+@font-face { font-family: 'Grotesca'; src: url(/fonts/grotesca-regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: block }
+@font-face { font-family: 'Grotesca'; src: url(/fonts/grotesca-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: block }
+@font-face { font-family: 'Maquina'; src: url(/fonts/maquina-regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: block }
+
+:root {
+  color-scheme: light;
+  --mesa: #171715;
+  --tela: #2E2C27;
+  --tela-alta: #43403A;
+  --tela-baja: #15140F;
+  --guarda: #36342E;
+  --papel: #F3F0E7;
+  --papel-borde: #DCD6C7;
+  --tinta: #1A1917;
+  --lapiz: #7D7A71;
+  --ui: #A8A49A;
+  --ui-fuerte: #E8E4D8;
+  --ui-borde: rgba(255,255,255,.22);
+  --sans: 'Grotesca', Helvetica, Arial, sans-serif;
+  --mono: 'Maquina', ui-monospace, Menlo, monospace;
+  --serif: 'Bodoni Moda', Didot, 'Times New Roman', serif;
+
+  /* manda el alto, la hoja es alto / 1.42 */
+  --ph: min(64vh, 560px);
+  --pw: calc(var(--ph) / 1.42);
+  --giro: 950ms;
+  --curva: cubic-bezier(.45,.05,.25,1);
+}
+@media (max-width: 1040px) {
+  :root { --ph: min(58vh, 480px) }
+}
+
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--mesa);
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3.4vh, 34px);
+  padding: clamp(14px, 3vh, 34px);
+}
+#root { display: contents }
+
+/* luz de arriba a la izquierda + textura sobre la mesa */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(120% 95% at 30% -15%, rgba(255,250,235,.16), transparent 60%),
+    radial-gradient(90% 70% at 50% 120%, rgba(0,0,0,.35), transparent 60%);
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background-image: url(/texturas/papel.png); background-size: 420px; mix-blend-mode: overlay;
+}
+.escena, .barra, .pista { position: relative; z-index: 1 }
+
+@media (prefers-color-scheme: light) {
+  :root { --mesa: #A7A49B; --ui: #44423C; --ui-fuerte: #15140F; --ui-borde: rgba(0,0,0,.28) }
+}
+
+img { display: block; max-width: 100%; height: auto }
