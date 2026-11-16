@@ -310,3 +310,30 @@ img { display: block; max-width: 100%; height: auto }
 
 .marco-foto.plena { flex: 1; min-height: 0; position: relative; background: #ddd8cc }
 .marco-foto.plena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+
+/* controles */
+
+.zona { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 70; cursor: pointer }
+.zona.ant { left: 0 }
+.zona.sig { right: 0 }
+.libro:not(.abierto) .zona.ant { display: none }
+
+.barra {
+  display: flex; align-items: center; gap: 18px; z-index: 200; flex: 0 0 auto;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--ui);
+}
+.barra button {
+  background: none; border: 1px solid var(--ui-borde); color: inherit;
+  font: inherit; letter-spacing: .14em; padding: 7px 14px; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.barra button:hover:not(:disabled) { border-color: var(--ui-fuerte); color: var(--ui-fuerte) }
+.barra button:disabled { opacity: .3; cursor: default }
+:focus-visible { outline: 1px solid var(--ui-fuerte); outline-offset: 3px }
+
+.pista {
+  margin: 0; flex: 0 0 auto;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; color: var(--ui);
+  transition: opacity .5s ease;
+}
+.pista.oculta { opacity: 0 }
