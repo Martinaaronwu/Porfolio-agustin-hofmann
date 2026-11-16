@@ -68,3 +68,222 @@ body::after {
 }
 
 img { display: block; max-width: 100%; height: auto }
+
+/* libro */
+
+.escena { perspective: 2600px; perspective-origin: 50% 42%; flex: 0 0 auto }
+
+.libro {
+  position: relative;
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  transform-style: preserve-3d;
+  transform: translateX(calc(var(--pw) / -2)) rotateX(4deg) rotateY(-6deg) rotateZ(-.4deg);
+  transition: transform var(--giro) var(--curva);
+}
+.libro.abierto { transform: translateX(0) rotateX(2.5deg) rotateY(0deg) rotateZ(0deg) }
+
+.sombra {
+  position: absolute; z-index: -1; left: 50%; bottom: -6%;
+  width: calc(var(--pw) * 1.14); height: 22%;
+  transform: translate(-50%, 0) translateX(calc(var(--pw) / 2)) translateZ(-24px);
+  background: radial-gradient(52% 50% at 50% 42%, rgba(0,0,0,.72), rgba(0,0,0,.28) 55%, transparent 78%);
+  filter: blur(22px);
+  transition: all var(--giro) var(--curva);
+}
+.libro.abierto .sombra { width: calc(var(--pw) * 2.12); transform: translate(-50%, 0) translateX(0) translateZ(-24px) }
+
+/* OJO: flat y no preserve-3d. Con preserve-3d chrome mezclaba la hoja que
+   gira con las de abajo cerca del lomo y se veia la pagina siguiente */
+.bloque {
+  position: absolute; inset: 0;
+  transform-style: flat;
+  perspective: 2600px; perspective-origin: 50% 42%;
+}
+
+.contratapa {
+  position: absolute; top: -7px; bottom: -7px; left: 50%; width: calc(50% + 7px);
+  transform: translateZ(-3px);
+  background: linear-gradient(145deg, var(--tela-alta), var(--tela) 30%, var(--tela-baja));
+  border-radius: 1px 4px 4px 1px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 2px -1px rgba(0,0,0,.6);
+}
+.contratapa::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background-image: url(/texturas/tela.png); background-size: 112px; mix-blend-mode: overlay; opacity: .9;
+}
+
+.base {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background: var(--guarda);
+  opacity: 0; transition: opacity 260ms ease;
+}
+.libro.abierto .base { opacity: 1 }
+.base.izq { left: 0; box-shadow: inset -22px 0 30px -18px rgba(0,0,0,.9) }
+.base.der { right: 0; box-shadow: inset 22px 0 30px -18px rgba(0,0,0,.9) }
+.base::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: url(/texturas/papel.png); background-size: 200px; mix-blend-mode: overlay; opacity: .35;
+}
+
+/* pila de hojas en el borde. no hacerla como cara perpendicular porque
+   chrome la dibuja cortada (queda una linea punteada) */
+.canto {
+  position: absolute; top: 1.4%; bottom: 1.4%; width: var(--canto, 6px);
+  opacity: 0; transition: width 420ms ease, opacity 320ms ease;
+  background: linear-gradient(90deg, #F2EDE0, #D9D2BF 42%, #9A927C 86%, #5C5646);
+  box-shadow: inset 0 3px 5px -3px rgba(0,0,0,.7), inset 0 -3px 5px -3px rgba(0,0,0,.7);
+  border-radius: 0 2px 2px 0;
+}
+.canto.izq {
+  left: 0; transform: translateX(-100%); transform-origin: right center;
+  background: linear-gradient(90deg, #5C5646, #9A927C 14%, #D9D2BF 58%, #F2EDE0);
+  border-radius: 2px 0 0 2px;
+}
+.canto.der { right: 0; transform: translateX(100%) }
+.libro.abierto .canto { opacity: 1 }
+
+.lomo {
+  position: absolute; top: -7px; bottom: -7px; left: calc(50% - 15px); width: 19px;
+  border-radius: 7px 3px 3px 7px;
+  background: linear-gradient(90deg, var(--tela-baja), var(--tela-alta) 42%, var(--tela) 72%, #0F0E0D);
+  box-shadow: inset 0 0 12px rgba(0,0,0,.5);
+  transition: opacity 420ms ease;
+}
+.lomo::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background-image: url(/texturas/tela.png); background-size: 76px;
+  mix-blend-mode: overlay; opacity: .5;
+}
+.libro.abierto .lomo { opacity: 0 }
+
+/* sombra del pliegue en el centro */
+.union {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 13%;
+  transform: translateX(-50%) translateZ(2px);
+  pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(44,36,22,.16) 34%, rgba(30,23,11,.36) 47%,
+    rgba(30,23,11,.40) 50%, rgba(30,23,11,.36) 53%, rgba(44,36,22,.16) 66%, transparent);
+  transition: opacity 500ms ease 300ms;
+}
+.libro.abierto .union { opacity: 1 }
+
+/* hojas */
+
+.hoja {
+  position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--giro) var(--curva);
+}
+.hoja.pasada { transform: rotateY(-180deg) }
+.hoja.moviendo { z-index: 90 !important }
+
+.cara {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: var(--papel);
+  color: var(--tinta);
+  display: flex; flex-direction: column;
+  padding: clamp(20px, 6.2%, 46px);
+}
+.cara.dorso { transform: rotateY(180deg) }
+
+/* textura del papel (con multiply quedaba gris) */
+.cara::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: url(/texturas/papel.png); background-size: 190px;
+  mix-blend-mode: soft-light; opacity: .85;
+}
+/* sombra donde la hoja entra al lomo + un poco de luz en el borde */
+.cara::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(58,46,28,.42), rgba(58,46,28,.16) 4%, rgba(58,46,28,.04) 11%, transparent 22%),
+    linear-gradient(270deg, rgba(255,252,243,.5), transparent 3%);
+}
+.cara.dorso::before { transform: scaleX(-1) }
+
+/* brillo que cruza la hoja mientras gira, simula que se arquea.
+   tiene que ser transparente en las dos puntas o queda un borde al final */
+.luz {
+  position: absolute; top: -10%; bottom: -10%; left: -120%; width: 260%;
+  z-index: 3; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg,
+    transparent 18%, rgba(20,14,4,.14) 28%, rgba(255,253,246,.42) 40%,
+    rgba(255,253,246,.12) 50%, rgba(20,14,4,.14) 60%, transparent 72%);
+}
+.hoja.moviendo .luz { animation: barrido var(--giro) var(--curva) }
+@keyframes barrido {
+  0% { opacity: 0; transform: translateX(0) }
+  25% { opacity: 1 }
+  70% { opacity: 1 }
+  92% { opacity: 0 }
+  100% { opacity: 0; transform: translateX(62%) }
+}
+
+.hoja.moviendo .cara { animation: sombraHoja var(--giro) var(--curva) both }
+@keyframes sombraHoja {
+  0% { box-shadow: 0 0 0 0 rgba(0,0,0,0) }
+  45% { box-shadow: -22px 6px 40px -12px rgba(0,0,0,.42) }
+  100% { box-shadow: 0 0 0 0 rgba(0,0,0,0) }
+}
+
+/* tapa */
+
+.hoja.tapa { top: -7px; height: calc(100% + 14px); width: calc(50% + 7px) }
+.hoja.tapa .cara { padding: 0 }
+.tapa-interior { background: var(--guarda) }
+
+.tapa-foto {
+  background: #0c0c0c; color: #fff;
+  border-radius: 1px 4px 4px 1px;
+  container-type: inline-size;
+}
+.tapa-foto::after { display: none }
+.tapa-foto > img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 22%;
+  filter: grayscale(1) contrast(1.05);
+}
+.velo {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.05) 30%, transparent 55%, rgba(0,0,0,.62) 100%);
+}
+.rev { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; padding: 5.5cqi 6cqi 6cqi }
+
+/* el nombre va abajo de la cara */
+.nombre-centro {
+  position: absolute; left: 0; right: 0; top: 56%;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 1.6cqi;
+}
+.nc-nombre {
+  margin: 0; font-family: var(--serif); font-weight: 800; font-size: 5.6cqi;
+  letter-spacing: .07em; line-height: 1; text-indent: .06em; white-space: nowrap;
+  text-shadow: 0 1px 14px rgba(0,0,0,.45);
+}
+.nc-sub {
+  margin: 0; font-family: var(--serif); font-style: italic; font-size: 3.6cqi; line-height: 1;
+  text-shadow: 0 1px 10px rgba(0,0,0,.45);
+}
+
+/* portadilla pegada adentro de la tapa, asoman 7px de carton */
+.hoja.tapa .cara.pag-tapa { padding: 7px 0 7px 7px }
+.pag-tapa::before { display: none }
+.pegada-pag {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--papel);
+  padding: clamp(20px, 6.2%, 46px);
+}
+.pegada-pag::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(270deg, rgba(58,46,28,.42), rgba(58,46,28,.16) 4%, rgba(58,46,28,.04) 11%, transparent 22%);
+}
+.pegada-pag::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: url(/texturas/papel.png); background-size: 190px; mix-blend-mode: soft-light; opacity: .85;
+}
+.pegada-pag .folio { flex-direction: row-reverse }
