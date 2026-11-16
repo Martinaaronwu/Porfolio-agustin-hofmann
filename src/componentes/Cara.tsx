@@ -17,9 +17,9 @@ function Folio({ numero, texto }: { numero: number; texto: string }) {
 }
 
 export function Cara({ ubicada, cara, enTapa }: Props) {
-  const { pagina, numero } = ubicada
+  const { pagina, numero, placa } = ubicada
   let clase = `cara ${cara}` + (cara === 'dorso' ? ' par' : '')
-  let contenido: ReactNode = <div className="cuerpo-pag" />
+  let contenido: ReactNode = null
 
   switch (pagina.tipo) {
     case 'tapa':
@@ -51,7 +51,66 @@ export function Cara({ ubicada, cara, enTapa }: Props) {
       )
       break
 
-    // TODO: ficha, placas y contacto
+    case 'ficha':
+      contenido = (
+        <>
+          <div className="cuerpo-pag" style={{ gap: 16 }}>
+            <p className="rot">{pagina.rotulo}</p>
+            <dl className="lista">
+              {pagina.datos.map(d => (
+                <div key={d.campo}>
+                  <dt className="rot">{d.campo}</dt>
+                  <dd className="dato">{d.valor}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Folio numero={numero} texto={pagina.folio} />
+        </>
+      )
+      break
+
+    case 'placa':
+      contenido = (
+        <>
+          <div className="cuerpo-pag" style={{ gap: 12 }}>
+            <p className="rot">Placa {String(placa).padStart(2, '0')} - {pagina.nombre}</p>
+            <div className="marco-foto plena">
+              <img
+                src={pagina.foto.src}
+                width={pagina.foto.ancho}
+                height={pagina.foto.alto}
+                alt={pagina.foto.alt}
+                loading="lazy"
+                style={{ objectPosition: pagina.foto.encuadre }}
+              />
+            </div>
+            <p className="rot">{pagina.pie}</p>
+          </div>
+          <Folio numero={numero} texto={pagina.nombre} />
+        </>
+      )
+      break
+
+    case 'contacto':
+      contenido = (
+        <>
+          <div className="cuerpo-pag" style={{ justifyContent: 'flex-end', gap: 12 }}>
+            <p className="rot">{pagina.rotulo}</p>
+            <p className="parr mail">
+              <a href={`mailto:${pagina.email}`}>{pagina.email}</a>
+            </p>
+            <p className="parr gris">{pagina.nota}</p>
+            <p className="dato gris">{pagina.cierre}</p>
+          </div>
+          <Folio numero={numero} texto={pagina.folio} />
+        </>
+      )
+      break
+
+    case 'blanca':
+      contenido = <div className="cuerpo-pag" />
+      break
   }
 
   // interior de la tapa: la hoja va pegada encima del carton

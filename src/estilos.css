@@ -287,3 +287,26 @@ img { display: block; max-width: 100%; height: auto }
   background-image: url(/texturas/papel.png); background-size: 190px; mix-blend-mode: soft-light; opacity: .85;
 }
 .pegada-pag .folio { flex-direction: row-reverse }
+
+/* paginas */
+
+.rot { font-size: clamp(7.5px, 1.05vh, 9.5px); letter-spacing: .26em; text-transform: uppercase; color: var(--lapiz); margin: 0 }
+.dato { font-family: var(--mono); font-size: clamp(9px, 1.25vh, 11.5px); letter-spacing: .03em; margin: 0 }
+.parr { font-size: clamp(10.5px, 1.5vh, 13.5px); line-height: 1.62; margin: 0; max-width: 34ch }
+.tit { font-size: clamp(15px, 2.3vh, 23px); letter-spacing: .03em; text-transform: uppercase; margin: 0; line-height: 1.2 }
+.gris { color: var(--lapiz) }
+
+.cuerpo-pag { position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; min-height: 0 }
+.folio { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 12px; padding-top: 12px }
+.cara.par .folio { flex-direction: row-reverse }
+
+.lista { margin: 0; display: grid }
+.lista div { display: grid; gap: 1px; padding-block: 9px; border-bottom: 1px solid var(--papel-borde) }
+.lista dt, .lista dd { margin: 0 }
+
+.mail { font-size: clamp(12px, 1.8vh, 17px) }
+.mail a { color: inherit; text-decoration: none }
+.mail a:hover { text-decoration: underline; text-underline-offset: 3px }
+
+.marco-foto.plena { flex: 1; min-height: 0; position: relative; background: #ddd8cc }
+.marco-foto.plena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
