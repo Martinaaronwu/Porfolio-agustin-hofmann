@@ -119,6 +119,10 @@ img { display: block; max-width: 100%; height: auto }
   opacity: 0; transition: opacity 260ms ease;
 }
 .libro.abierto .base { opacity: 1 }
+/* la base y el canto izq aparecen recien cuando la tapa termina de girar,
+   si no se ve una tapa oscura que no existe */
+.libro.abierto .base.izq { transition: opacity 120ms ease calc(var(--giro) * .95) }
+.libro.abierto .canto.izq { transition: width 420ms ease, opacity 120ms ease calc(var(--giro) * .95) }
 .base.izq { left: 0; box-shadow: inset -22px 0 30px -18px rgba(0,0,0,.9) }
 .base.der { right: 0; box-shadow: inset 22px 0 30px -18px rgba(0,0,0,.9) }
 .base::after {
@@ -159,7 +163,7 @@ img { display: block; max-width: 100%; height: auto }
 
 /* sombra del pliegue en el centro */
 .union {
-  position: absolute; top: 0; bottom: 0; left: 50%; width: 13%;
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 13%; z-index: 95; /* tiene que quedar arriba de la hoja que gira (90) */
   transform: translateX(-50%) translateZ(2px);
   pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, transparent, rgba(44,36,22,.16) 34%, rgba(30,23,11,.36) 47%,
