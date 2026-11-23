@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { PaginaUbicada } from '../armado'
+import { FotoCurvada } from './FotoCurvada'
 
 type Props = {
   ubicada: PaginaUbicada
@@ -75,16 +76,7 @@ export function Cara({ ubicada, cara, enTapa }: Props) {
         <>
           <div className="cuerpo-pag" style={{ gap: 12 }}>
             <p className="rot">Placa {String(placa).padStart(2, '0')} - {pagina.nombre}</p>
-            <div className="marco-foto plena">
-              <img
-                src={pagina.foto.src}
-                width={pagina.foto.ancho}
-                height={pagina.foto.alto}
-                alt={pagina.foto.alt}
-                loading="lazy"
-                style={{ objectPosition: pagina.foto.encuadre }}
-              />
-            </div>
+            <FotoCurvada foto={pagina.foto} lado={cara === 'frente' ? 'der' : 'izq'} />
             <p className="rot">{pagina.pie}</p>
           </div>
           <Folio numero={numero} texto={pagina.nombre} />
