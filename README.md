@@ -11,7 +11,9 @@ npm install
 npm run dev
 ```
 
-Para el deploy: `npm run build` y subir la carpeta `dist/` (Vercel o Netlify).
+## Deploy
+
+Está en Vercel. Se importa el repo desde vercel.com/new, detecta Vite solo (igual está en `vercel.json`) y cada push a `main` se deploya.
 
 ## Cambiar fotos o textos
 
